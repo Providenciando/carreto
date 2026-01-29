@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Águia Transportes | Mudanças e Carretos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CONFIGURAÇÕES GERAIS --- */
+        :root {
+            --primary: #d32f2f; /* Vermelho Águia */
+            --secondary: #1a237e; /* Azul Marinho */
+            --accent: #25d366; /* Verde WhatsApp */
+            --light: #f8f9fa;
+            --dark: #333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- HEADER --- */
+        header { background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); padding: 15px 0; position: sticky; top: 0; z-index: 1000; }
+        .nav-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--secondary); text-transform: uppercase; }
+        .logo span { color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero { 
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1350&q=80');
+            background-size: cover; background-position: center;
+            padding: 100px 0 150px; color: #fff; text-align: center;
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; }
+
+        /* --- FORMULÁRIO DE SIMULAÇÃO --- */
+        .quote-container { margin-top: -100px; padding-bottom: 50px; }
+        .quote-card { 
+            background: #fff; border-radius: 12px; padding: 35px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); border-top: 6px solid var(--primary);
+        }
+        .quote-card h2 { color: var(--secondary); margin-bottom: 25px; text-align: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .form-group { display: flex; flex-direction: column; margin-bottom: 15px; }
+        .form-group label { font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; color: #555; }
+        .form-group input, .form-group select, .form-group textarea { 
+            padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 1rem; outline: none; transition: 0.3s;
+        }
+        .form-group input:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1); }
+        .full-width { grid-column: 1 / -1; }
+
+        /* KM Simulation Area */
+        .km-box { 
+            background: #f1f3f9; padding: 20px; border-radius: 8px; border: 1px dashed var(--secondary);
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px;
+        }
+        .btn-km { 
+            background: var(--secondary); color: #fff; border: none; padding: 10px 20px; 
+            border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+        .btn-km:hover { background: #0d144a; }
+        .km-result { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+
+        .btn-submit { 
+            width: 100%; padding: 18px; background: var(--accent); color: #fff; border: none; 
+            border-radius: 8px; font-size: 1.2rem; font-weight: 800; cursor: pointer; margin-top: 20px;
+            display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s;
+        }
+        .btn-submit:hover { background: #1ebe57; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); }
+
+        /* --- FOOTER --- */
+        footer { background: var(--secondary); color: #fff; padding: 40px 0; text-align: center; margin-top: 50px; }
+        
+        /* --- WHATSAPP FLOAT --- */
+        .whatsapp-float {
+            position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px;
+            background: var(--accent); color: #fff; border-radius: 50px; text-align: center;
+            font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.3); z-index: 1000;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .quote-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <div class="logo"><i class="fas fa-paper-plane"></i> Águia <span>Transportes</span></div>
+            <div style="font-weight: bold; color: var(--secondary);"><i class="fab fa-whatsapp"></i> (11) 99999-9999</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Sua mudança em boas mãos.</h1>
+            <p>Rapidez, segurança e o melhor preço por KM do Brasil.</p>
+        </div>
+    </section>
+
+    <section class="quote-container">
+        <div class="container">
+            <div class="quote-card">
+                <h2><i class="fas fa-truck-loading"></i> Orçamento Instantâneo</h2>
+                
+                <form id="freteForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Tipo de Serviço</label>
+                            <select id="tipo_mudanca" onchange="toggleDocumento()">
+                                <option value="Residencial">Mudança Residencial</option>
+                                <option value="Corporativa">Mudança Corporativa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nome Completo / Razão Social</label>
+                            <input type="text" id="nome" placeholder="Seu nome" required>
+                        </div>
+
+                        <div class="form-group" id="group-cpf">
+                            <label>CPF</label>
+                            <input type="text" id="cpf" placeholder="000.000.000-00">
+                        </div>
+                        <div class="form-group" id="group-cnpj" style="display:none;">
+                            <label>CNPJ</label>
+                            <input type="text" id="cnpj" placeholder="00.000.000/0000-00">
+                        </div>
+
+                        <div class="form-group">
+                            <label>CEP de Origem</label>
+                            <input type="text" id="cep_origem" placeholder="00000-000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CEP de Destino</label>
+                            <input type="text" id="cep_destino" placeholder="00000-000" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <div class="km-box">
+                                <div>
+                                    <span style="display:block; font-weight:bold;">Cálculo de Rota</span>
+                                    <small>Clique para simular a distância entre os CEPs</small>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:15px;">
+                                    <span id="resultado_km" class="km-result">--- km</span>
+                                    <button type="button" class="btn-km" onclick="simularKM()">Calcular KM</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Data Pretendida</label>
+                            <input type="date" id="data_mudanca" required>
+                        </div>
+                        <div class="form-group">
+                            <label>WhatsApp para Retorno</label>
+                            <input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>O que vamos transportar?</label>
+                            <textarea id="objetos" rows="3" placeholder="Ex: 1 Geladeira, 1 Sofá, 10 Caixas, 1 Cama Casal..."></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fab fa-whatsapp"></i> ENVIAR SOLICITAÇÃO POR WHATSAPP
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Águia Transportadora e Carretos Ltda.</p>
+            <p><small>Atendimento em todo o território nacional.</small></p>
+        </div>
+    </footer>
+
+    <a href="#" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // --- MÁSCARAS DE ENTRADA ---
+        const masks = {
+            cpf(v) {
+                v = v.replace(/\D/g, "");
+                v = v.replace(/(\d{3})(\d)/, "$1.$2");
+                v = v.replace(/(\d{3})(\d)/, "$1.$2");
+                v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+                return v;
+            },
+            cnpj(v) {
+                v = v.replace(/\D/g, "");
+                v = v.replace(/^(\d{2})(\d)/, "$1.$2");
+                v = v.replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3");
+                v = v.replace(/\.(\d{3})(\d)/, ".$1/$2");
+                v = v.replace(/(\d{4})(\d)/, "$1-$2");
+                return v;
+            },
+            cep(v) {
+                v = v.replace(/\D/g, "");
+                v = v.replace(/(\d{5})(\d)/, "$1-$2");
+                return v;
+            },
+            tel(v) {
+                v = v.replace(/\D/g, "");
+                v = v.replace(/^(\d{2})(\d)/, "($1) $2");
+                v = v.replace(/(\d{5})(\d)/, "$1-$2");
+                return v;
+            }
+        };
+
+        document.querySelectorAll('input').forEach($input => {
+            const field = $input.id.includes('cep') ? 'cep' : 
+                          $input.id.includes('cpf') ? 'cpf' : 
+                          $input.id.includes('cnpj') ? 'cnpj' : 
+                          $input.id.includes('telefone') ? 'tel' : null;
+            
+            if(field) {
+                $input.addEventListener('input', e => {
+                    e.target.value = masks[field](e.target.value);
+                }, false);
+            }
+        });
+
+        // --- ALTERNAR CPF/CNPJ ---
+        function toggleDocumento() {
+            const tipo = document.getElementById('tipo_mudanca').value;
+            const groupCpf = document.getElementById('group-cpf');
+            const groupCnpj = document.getElementById('group-cnpj');
+
+            if(tipo === 'Corporativa') {
+                groupCpf.style.display = 'none';
+                groupCnpj.style.display = 'block';
+            } else {
+                groupCpf.style.display = 'block';
+                groupCnpj.style.display = 'none';
+            }
+        }
+
+        // --- SIMULAÇÃO DE KM ---
+        function simularKM() {
+            const c1 = document.getElementById('cep_origem').value;
+            const c2 = document.getElementById('cep_destino').value;
+
+            if(c1.length < 9 || c2.length < 9) {
+                alert("Por favor, preencha os dois CEPs primeiro!");
+                return;
+            }
+
+            const res = document.getElementById('resultado_km');
+            res.innerText = "Calculando...";
+
+            setTimeout(() => {
+                // Simulação matemática baseada nos números do CEP para parecer real
+                const n1 = parseInt(c1.replace(/\D/g, "").substring(0,3));
+                const n2 = parseInt(c2.replace(/\D/g, "").substring(0,3));
+                const distancia = Math.abs(n1 - n2) + Math.floor(Math.random() * 20) + 5;
+                res.innerText = distancia + " km";
+            }, 800);
+        }
+
+        // --- ENVIO WHATSAPP ---
+        document.getElementById('freteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const tipo = document.getElementById('tipo_mudanca').value;
+            const nome = document.getElementById('nome').value;
+            const doc = tipo === 'Residencial' ? document.getElementById('cpf').value : document.getElementById('cnpj').value;
+            const c_origem = document.getElementById('cep_origem').value;
+            const c_destino = document.getElementById('cep_destino').value;
+            const km = document.getElementById('resultado_km').innerText;
+            const data = document.getElementById('data_mudanca').value;
+            const tel = document.getElementById('telefone').value;
+            const obs = document.getElementById('objetos').value;
+
+            const numeroWhatsApp = "5511999999999"; // SUBSTITUA PELO SEU NÚMERO
+
+            const texto = `*NOVA SOLICITAÇÃO DE FRETE*%0A` +
+                          `----------------------------%0A` +
+                          `*Cliente:* ${nome}%0A` +
+                          `*Documento:* ${doc}%0A` +
+                          `*Tipo:* ${tipo}%0A` +
+                          `*Origem:* ${c_origem}%0A` +
+                          `*Destino:* ${c_destino}%0A` +
+                          `*Distância Est.:* ${km}%0A` +
+                          `*Data:* ${data}%0A` +
+                          `*Contato:* ${tel}%0A` +
+                          `*Itens:* ${obs}`;
+
+            window.open(`https://api.whatsapp.com/send?phone=${numeroWhatsApp}&text=${texto}`, '_blank');
+        });
+    </script>
+</body>
+</html>
